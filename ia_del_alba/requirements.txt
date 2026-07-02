@@ -1,0 +1,10 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+psycopg[binary,pool]>=3.2
+pgvector>=0.3.6
+google-genai>=1.0
+python-dotenv>=1.0
+truststore>=0.9       # usa el almacén de certificados del SO (proxies/AV que interceptan TLS)
+redis>=5.0            # rate limiting distribuido

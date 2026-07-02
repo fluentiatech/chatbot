@@ -1,0 +1,103 @@
+# ═══════════════════════════════════════════════════════════════
+# Stack de producción de la IA del Alba.
+#   postgres (pgvector) ← pgbouncer (transaction pooling) ← app
+#   redis (rate limiting distribuido)
+#
+#   docker compose up -d
+#   # luego, desde el host con el venv:
+#   python -m ia_del_alba.scripts.migrate
+#   python -m ia_del_alba.scripts.ingest_season   (etc.)
+#   uvicorn ia_del_alba.api.app:app --host 0.0.0.0 --port 8000 --workers 4
+#
+# La app conecta a PgBouncer (6432) y a Redis (6380). Con varios workers, todos
+# comparten el mismo Redis (rate limit global coherente) y PgBouncer multiplexa
+# sus pools sobre pocas conexiones reales a Postgres.
+# ═══════════════════════════════════════════════════════════════
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: alba
+      POSTGRES_PASSWORD: alba
+      POSTGRES_DB: ia_del_alba
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Restauración automática de los datos actuales en el PRIMER arranque
+      # (la imagen de Postgres ejecuta los *.sql.gz de initdb.d si el volumen
+      # está vacío). Incluye extensión pgvector, esquema y datos ya embebidos,
+      # así no hay que re-ingerir ni gastar Gemini.
+      - ./ia_del_alba/db/seed:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alba -d ia_del_alba"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # No publicamos 5432 al host: el acceso pasa por PgBouncer.
+    expose:
+      - "5432"
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    restart: unless-stopped
+    environment:
+      LISTEN_PORT: "6432"             # por defecto escucharía en 5432
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: alba
+      DB_PASSWORD: alba
+      DB_NAME: ia_del_alba
+      # 'plain' validado y simple en red privada. Para endurecer, usar
+      # scram-sha-256 con un userlist con el verificador SCRAM.
+      AUTH_TYPE: plain
+      POOL_MODE: transaction          # imprescindible para multiplexar
+      MAX_CLIENT_CONN: "1000"         # conexiones de app admitidas
+      DEFAULT_POOL_SIZE: "25"         # conexiones reales a Postgres
+      MIN_POOL_SIZE: "5"
+      # psycopg manda parámetros de arranque que PgBouncer debe ignorar:
+      IGNORE_STARTUP_PARAMETERS: extra_float_digits,options
+    ports:
+      - "6432:6432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    ports:
+      - "6380:6379"
+
+  # ── App (API + front), con reinicio automático y varios workers ──
+  # Tras 'docker compose up -d', aplica las migraciones una vez:
+  #   docker compose exec app python -m ia_del_alba.scripts.migrate
+  # y programa el mantenimiento diario:
+  #   docker compose exec app python -m ia_del_alba.scripts.maintenance
+  app:
+    build: .
+    restart: unless-stopped          # se reinicia solo si el proceso cae
+    environment:
+      DATABASE_URL: postgresql://alba:alba@pgbouncer:6432/ia_del_alba
+      REDIS_URL: redis://redis:6379/0
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Define GEMINI_API_KEY en el entorno}
+      EMBEDDING_MODEL: gemini-embedding-2
+      EMBEDDING_DIM: "1536"
+      EMBEDDING_VERSION: "2"
+      GEN_MODEL_FAST: gemini-2.5-flash
+      GEN_MODEL_QUALITY: gemini-2.5-pro
+      GEN_MODEL_CLASSIFIER: gemini-2.5-flash-lite
+      # Producción: restringe orígenes en vez de "*".
+      ALLOWED_ORIGINS: "*"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_started
+      redis:
+        condition: service_started
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

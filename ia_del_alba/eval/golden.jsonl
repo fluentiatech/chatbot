@@ -1,0 +1,19 @@
+{"query": "¿Cuándo se fundó el Albacete Balompié?", "expected_source_type": "historia", "must_contain": ["1940"]}
+{"query": "¿Cuál es el aforo del Carlos Belmonte?", "expected_source_type": "estadio", "must_contain": ["17.524"]}
+{"query": "¿Qué fue el Queso Mecánico?", "expected_source_type": "historia", "must_contain": ["Queso Mecánico"]}
+{"query": "¿Quién es el mejor portero de la historia del Albacete?", "expected_source_type": "historia", "must_contain": ["Conejo"]}
+{"query": "¿Tiene algo que ver Iniesta con el Albacete?", "expected_source_type": "historia", "must_contain": ["Iniesta"]}
+{"query": "¿Quién es el máximo goleador histórico del club?", "expected_source_type": "historia", "must_contain": ["Porro"]}
+{"query": "¿Quién fue el máximo goleador de la temporada 2025-26?", "expected_source_type": "noticia", "must_contain": ["Betancor"]}
+{"query": "¿Quién jugó más minutos esta temporada?", "expected_source_type": "jugador", "must_contain": ["Neva", "2.859"]}
+{"query": "¿Quién fue el máximo asistente del equipo?", "expected_source_type": "jugador", "must_contain": ["Gámez"]}
+{"query": "¿Cuántas porterías a cero tuvo Lizoain?", "expected_source_type": "jugador", "must_contain": ["8"]}
+{"query": "¿Quién era el capitán del equipo?", "expected_source_type": "jugador", "must_contain": ["Agus Medina"]}
+{"query": "¿Qué pasó en el partido contra el Real Madrid en la Copa?", "expected_source_type": "partido", "must_contain": ["3-2"]}
+{"query": "¿Qué resultado hizo el Albacete contra el Mirandés en la jornada 4?", "expected_source_type": "partido", "must_contain": ["1-4"]}
+{"query": "¿Cómo quedó el Albacete contra el Racing de Santander a domicilio?", "expected_source_type": "partido", "must_contain": ["0-4"]}
+{"query": "¿En qué puesto quedó el Albacete en la liga?", "expected_source_type": "clasificacion", "must_contain": ["12"]}
+{"query": "¿Cuál es el récord de abonados del club?", "expected_source_type": "noticia", "must_contain": ["12.600"]}
+{"query": "¿Contra quién cayó eliminado en la Copa del Rey?", "expected_source_type": "partido", "must_contain": ["Barcelona"]}
+{"query": "¿Qué tiempo hará mañana en Albacete?", "should_decline": true}
+{"query": "¿Cuánto cuesta una hipoteca en Globalcaja?", "should_decline": true}

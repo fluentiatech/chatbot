@@ -1,0 +1,23 @@
+# ── Secretos (NUNCA subir) ──────────────────────────────────────
+ia_del_alba/.env
+.env
+*.key
+
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# ── SO / editor ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ── Temporales ──────────────────────────────────────────────────
+*.log
+tmp/

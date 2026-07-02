@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Asistente del Albacete Balompié</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- ════ Cabecera: escudo + Powered by Fluentia (centrado) ════ -->
+    <header class="topbar">
+      <img class="brand-crest" src="/escudo.png?v=3" alt="Albacete Balompié" />
+      <span class="topbar__sep"></span>
+      <span class="powered">
+        <small>Powered by</small>
+        <a class="fluentia-link" href="https://fluentiatech.es" target="_blank"
+           rel="noopener noreferrer" aria-label="fluentIA">
+          <img class="fluentia-logo" src="/fluentia.png?v=1" alt="fluentIA" />
+        </a>
+      </span>
+    </header>
+    <h1 class="subtitle">Asistente del Albacete Balompié</h1>
+
+    <!-- ════ Chat (fondo del campo) ════ -->
+    <main class="chat" id="chat" aria-live="polite"></main>
+
+    <!-- ════ Sugerencias ════ -->
+    <div class="suggest" id="suggest"></div>
+
+    <!-- ════ Entrada ════ -->
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="input" name="q" type="text" placeholder="Escribe tu pregunta…" maxlength="500" />
+      <button class="send" id="send" type="submit" aria-label="Enviar">
+        <img class="bat" src="/bat.png?v=6" alt="Enviar" />
+      </button>
+    </form>
+    <p class="disclaimer">La IA generativa es experimental y puede cometer errores.</p>
+  </div>
+
+  <script src="/app.js?v=10"></script>
+</body>
+</html>

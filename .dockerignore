@@ -1,0 +1,16 @@
+# Solo necesitamos el paquete de la app en la imagen.
+**/__pycache__/
+*.pyc
+ia_del_alba/.env
+.git/
+.venv/
+venv/
+# Imágenes fuente y datasets de la raíz (no van en la imagen; el front ya tiene
+# sus assets en ia_del_alba/web/).
+*.jpg
+*.jpeg
+*.png
+*.md
+RAG_BACKEND_ARCHITECTURE.md
+docker-compose.yml
+Dockerfile

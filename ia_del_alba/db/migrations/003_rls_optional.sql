@@ -1,0 +1,19 @@
+-- ═══════════════════════════════════════════════════════════════
+-- 003_rls_optional.sql — Aislamiento multi-tenant por Row-Level Security (§8).
+--
+-- OPCIONAL y defensa en profundidad. Aunque una query olvide el WHERE
+-- tenant_id, la BD impide cruzar datos entre clubes. El código ya filtra
+-- siempre por tenant_id; esto es el cinturón además de los tirantes.
+--
+-- Si lo activas, la app debe ejecutar `SET app.tenant_id = '...'` al inicio
+-- de cada request (ver db/pool.py → set_tenant). Déjalo SIN aplicar hasta
+-- que tengas ese SET en marcha, o las queries devolverán 0 filas.
+-- ═══════════════════════════════════════════════════════════════
+
+-- ALTER TABLE chunks    ENABLE ROW LEVEL SECURITY;
+-- ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
+--
+-- CREATE POLICY tenant_isolation_chunks ON chunks
+--     USING (tenant_id = current_setting('app.tenant_id', true));
+-- CREATE POLICY tenant_isolation_documents ON documents
+--     USING (tenant_id = current_setting('app.tenant_id', true));
