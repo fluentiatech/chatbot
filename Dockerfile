@@ -8,6 +8,11 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
+# psql + gzip para poder restaurar el seed de datos desde el propio contenedor.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client gzip \
+    && rm -rf /var/lib/apt/lists/*
+
 # Dependencias primero (mejor cacheo de capas).
 COPY ia_del_alba/requirements.txt ./requirements.txt
 RUN pip install -r requirements.txt
