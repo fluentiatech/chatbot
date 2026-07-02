@@ -49,7 +49,10 @@ La app es una imagen Docker (`Dockerfile`) + dos servicios de datos.
 - Imagen: `redis:7-alpine`. Sin config especial.
 
 ### 3. Servicio App (desde este repo)
-- Build: **Dockerfile** del repo (EasyPanel detecta el Dockerfile de la rama).
+- **Imagen ya publicada por CI**: cada push a `main` compila y sube la imagen a
+  `ghcr.io/fluentiatech/chatbot:latest` (workflow `.github/workflows/deploy.yml`).
+  En EasyPanel puedes desplegar directamente esa imagen en lugar de compilar.
+- Alternativa: build desde el **Dockerfile** del repo (EasyPanel lo detecta).
 - Variables de entorno:
   ```
   GEMINI_API_KEY=xxxxx
