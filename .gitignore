@@ -21,3 +21,6 @@ Thumbs.db
 # ── Temporales ──────────────────────────────────────────────────
 *.log
 tmp/
+
+# Proyecto hermano (repo independiente, no subir al repo del Alba)
+ia-cd-teruel/
