@@ -6,6 +6,8 @@
   --green:#1c7c43;
   --green-700:#155f35;
   --crimson:#9b2433;
+  --granate:#7a1f2b;
+  --granate-700:#5c1721;
   --ink:#16171d;
   --bg:#f3f4f3;
   --panel:#eef0ee;
@@ -105,11 +107,11 @@ button{font-family:inherit}
 #input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(28,124,67,.1)}
 .send{
   flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
-  background:var(--green);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 10px 22px -10px rgba(28,124,67,.8);
+  background:var(--granate);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px -10px rgba(122,31,43,.85);
   transition:transform .14s var(--ease),background .2s ease;
 }
-.send:hover{background:var(--green-700)}.send:active{transform:scale(.92)}
+.send:hover{background:var(--granate-700)}.send:active{transform:scale(.92)}
 .send:disabled{background:#b9c6bd;box-shadow:none;cursor:not-allowed}
 .send .bat{width:30px;height:auto;display:block}
 
